@@ -129,12 +129,16 @@ def print_table(rows: list[dict]) -> None:
 
 def growth_rows(base: Path, sizes: list[int]) -> list[dict]:
     """Repeat base's text to each target size (in characters) and evaluate."""
-    text = base.read_text(encoding="utf-8")
+    # newline="" turns off line-ending translation, so on Windows "\n" is not
+    # written as "\r\n" and each file has exactly the requested size.
+    with open(base, encoding="utf-8", newline="") as f:
+        text = f.read()
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         for size in sizes:
             path = Path(tmp) / f"{base.stem}_{size}.txt"
-            path.write_text((text * (size // len(text) + 1))[:size], encoding="utf-8")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write((text * (size // len(text) + 1))[:size])
             rows.append(evaluate_file(path))
     return rows
 

@@ -52,5 +52,6 @@ def test_non_ascii_characters(tmp_path):
 
 def test_total_count_matches_length_on_every_corpus():
     for path in DATA.glob("*.txt"):
-        text = path.read_text(encoding="utf-8")
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
         assert sum(count_frequencies(path).values()) == len(text), path.name
