@@ -30,9 +30,8 @@ HuffmanCompressor/
   slides/           proposal slide deck
 ```
 
-Status: scaffold only. No compression or decompression logic is implemented
-yet, the module and test structure below is in place so the team can fill it
-in stage by stage.
+Status: all five pipeline stages are implemented and tested. The compressed
+file layout is documented in `src/fileformat.py`.
 
 ## Data
 
@@ -60,6 +59,13 @@ cases: a single character file and an empty file. See `data/`.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Usage
+
+```
+python -m src.cli compress data/paragraph.txt paragraph.huf
+python -m src.cli decompress paragraph.huf restored.txt
 ```
 
 ## Running tests
