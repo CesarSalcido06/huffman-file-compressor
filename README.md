@@ -68,6 +68,18 @@ python -m src.cli compress data/paragraph.txt paragraph.huf
 python -m src.cli decompress paragraph.huf restored.txt
 ```
 
+## Evaluation
+
+```
+python -m src.evaluate                 # every sample in data/
+python -m src.evaluate --growth        # runtime on 1 KB to 1 MB inputs
+python -m src.evaluate --csv results.csv
+```
+
+Reports compressed size and ratio, bits used by Huffman codes against a
+fixed-length code, average bits per character against the entropy bound,
+compress and decompress time, and whether the round trip was exact.
+
 ## Running tests
 
 ```
